@@ -163,12 +163,6 @@ it.for([
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 
     onTestFinished(() => {
-      try {
-        const db = application.get('DbService').getDb() as DbType & { $client: Database.Database }
-        db.$client.close()
-      } catch {
-        // DbService failed before registering a client or was already disposed
-      }
       for (const [event, handler] of signals.mock.calls) {
         if (event === 'SIGINT' || event === 'SIGTERM') process.off(event, handler)
       }
